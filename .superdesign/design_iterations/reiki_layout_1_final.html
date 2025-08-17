@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reiki Harmony Center - Healing Energy & Inner Peace</title>
+    <meta name="description" content="Experience the healing power of Reiki at our serene center. Professional energy healing, chakra balancing, and spiritual wellness services.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reiki_harmony.css">
+    
+    <style>
+        /* Previous styles remain the same */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .service-card {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .testimonial-card {
+            background: var(--muted);
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin: 1rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            font-family: var(--font-serif);
+            position: absolute;
+            top: -1rem;
+            left: 1rem;
+            color: var(--primary);
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body x-data="{ menuOpen: false }" class="bg-[var(--background)] font-sans">
+    <!-- Previous navigation structure remains -->
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center bg-gradient-to-br from-[var(--muted)] to-[var(--background)]">
+            <div class="text-center px-4 fade-in">
+                <h1 class="text-4xl md:text-6xl font-serif mb-4">Discover Inner Harmony</h1>
+                <p class="text-lg md:text-xl text-[var(--foreground)] max-w-2xl mx-auto mb-8">
+                    Experience the transformative power of Reiki healing in our peaceful sanctuary
+                </p>
+                <a href="#booking" class="inline-flex items-center px-6 py-3 bg-[var(--primary)] text-[var(--primary-foreground)] rounded-lg hover:scale-105 transition-transform">
+                    <i data-lucide="calendar" class="w-5 h-5 mr-2"></i>
+                    Book a Session
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-serif mb-12 text-center">Our Healing Services</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="service-card">
+                        <i data-lucide="sparkles" class="w-12 h-12 text-[var(--primary)] mb-4"></i>
+                        <h3 class="text-xl font-serif mb-2">Traditional Reiki</h3>
+                        <p class="text-[var(--foreground)]">Experience deep relaxation and energy balancing through traditional Usui Reiki techniques.</p>
+                    </div>
+                    <div class="service-card">
+                        <i data-lucide="heart" class="w-12 h-12 text-[var(--primary)] mb-4"></i>
+                        <h3 class="text-xl font-serif mb-2">Chakra Balancing</h3>
+                        <p class="text-[var(--foreground)]">Align and harmonize your energy centers for improved well-being and vitality.</p>
+                    </div>
+                    <div class="service-card">
+                        <i data-lucide="flower" class="w-12 h-12 text-[var(--primary)] mb-4"></i>
+                        <h3 class="text-xl font-serif mb-2">Distance Healing</h3>
+                        <p class="text-[var(--foreground)]">Receive healing energy from anywhere through our focused distance Reiki sessions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 px-4 bg-[var(--background)]">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-serif mb-12 text-center">Client Experiences</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="testimonial-card">
+                        <p class="mb-4">"The energy healing session was transformative. I felt a deep sense of peace and clarity that stayed with me for weeks."</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40" alt="Client" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h4 class="font-medium">Sarah M.</h4>
+                                <p class="text-sm text-[var(--foreground)]">Regular Client</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="mb-4">"After my first Reiki session, I experienced significant relief from my chronic stress and sleep improved dramatically."</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40" alt="Client" class="w-10 h-10 rounded-full mr-3">
+                            <div>
+                                <h4 class="font-medium">James R.</h4>
+                                <p class="text-sm text-[var(--foreground)]">Wellness Seeker</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-serif mb-12 text-center">Connect With Us</h2>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-xl font-serif mb-4">Visit Our Center</h3>
+                        <p class="mb-4">123 Serenity Lane<br>Harmony Valley, CA 90210</p>
+                        <div class="flex items-center mb-2">
+                            <i data-lucide="phone" class="w-5 h-5 mr-2 text-[var(--primary)]"></i>
+                            <span>(555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="mail" class="w-5 h-5 mr-2 text-[var(--primary)]"></i>
+                            <span>hello@reikiharmony.com</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-serif mb-4">Hours</h3>
+                        <ul class="space-y-2">
+                            <li class="flex justify-between">
+                                <span>Monday - Friday</span>
+                                <span>9:00 AM - 7:00 PM</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Saturday</span>
+                                <span>10:00 AM - 5:00 PM</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Sunday</span>
+                                <span>By Appointment</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-8 px-4 border-t border-[var(--border)]">
+            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+                <div class="text-center md:text-left mb-4 md:mb-0">
+                    <p>&copy; 2024 Reiki Harmony Center. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-[var(--primary)] transition-colors">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="hover:text-[var(--primary)] transition-colors">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="hover:text-[var(--primary)] transition-colors">
+                        <i data-lucide="twitter" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Previous touch gesture and keyboard handling remains
+    </script>
+</body>
+</html>

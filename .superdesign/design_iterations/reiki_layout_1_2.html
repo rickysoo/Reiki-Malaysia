@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reiki Harmony Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script defer src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reiki_harmony.css">
+    
+    <style>
+        .sidebar-nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: var(--background);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+            z-index: 40;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            transition: margin 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar-nav { 
+                transform: translateX(-100%); 
+                box-shadow: var(--shadow-lg);
+            }
+            .sidebar-nav.open {
+                transform: translateX(0);
+            }
+            .main-content { 
+                margin-left: 0; 
+            }
+        }
+
+        .nav-item {
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border-radius: var(--radius);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .nav-item:hover {
+            background: var(--muted);
+            transform: translateX(8px);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .menu-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 30;
+        }
+
+        .menu-backdrop.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body x-data="{ menuOpen: false }" class="bg-[var(--background)] font-sans">
+    <!-- Mobile Menu Toggle -->
+    <button 
+        @click="menuOpen = !menuOpen" 
+        class="lg:hidden fixed top-4 right-4 z-50 p-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:scale-105 transition-transform"
+        aria-label="Toggle menu">
+        <i data-lucide="menu" x-show="!menuOpen" class="w-6 h-6"></i>
+        <i data-lucide="x" x-show="menuOpen" class="w-6 h-6"></i>
+    </button>
+
+    <!-- Menu Backdrop -->
+    <div 
+        class="menu-backdrop lg:hidden" 
+        :class="{ 'visible': menuOpen }"
+        @click="menuOpen = false">
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar-nav" :class="{ 'open': menuOpen }">
+        <div class="flex items-center space-x-3 mb-8">
+            <img src="https://placehold.co/40x40" alt="Logo" class="w-10 h-10 rounded-full">
+            <h1 class="text-xl font-serif">Reiki Harmony</h1>
+        </div>
+        
+        <ul class="space-y-2">
+            <li>
+                <a href="#home" class="nav-item active flex items-center">
+                    <i data-lucide="home" class="w-5 h-5 mr-3"></i>
+                    Home
+                </a>
+            </li>
+            <li>
+                <a href="#services" class="nav-item flex items-center">
+                    <i data-lucide="sparkles" class="w-5 h-5 mr-3"></i>
+                    Services
+                </a>
+            </li>
+            <li>
+                <a href="#about" class="nav-item flex items-center">
+                    <i data-lucide="info" class="w-5 h-5 mr-3"></i>
+                    About
+                </a>
+            </li>
+            <li>
+                <a href="#contact" class="nav-item flex items-center">
+                    <i data-lucide="mail" class="w-5 h-5 mr-3"></i>
+                    Contact
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center justify-center bg-[var(--muted)]">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-serif mb-4">Welcome to Inner Peace</h1>
+                <p class="text-lg md:text-xl text-[var(--foreground)] max-w-2xl mx-auto">
+                    Experience the healing power of Reiki in a serene environment
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+
+        // Touch gesture handling
+        let touchStartX = 0;
+        const SWIPE_THRESHOLD = 50;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = touchEndX - touchStartX;
+            
+            if (Math.abs(swipeDistance) > SWIPE_THRESHOLD) {
+                if (swipeDistance > 0) {
+                    // Swipe right - open menu
+                    Alpine.store('menuOpen', true);
+                } else {
+                    // Swipe left - close menu
+                    Alpine.store('menuOpen', false);
+                }
+            }
+        });
+
+        // Handle escape key
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                Alpine.store('menuOpen', false);
+            }
+        });
+    </script>
+</body>
+</html>

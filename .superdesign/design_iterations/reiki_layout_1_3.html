@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Existing head content -->
+    <style>
+        .minimal-hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(
+                to bottom right,
+                var(--background),
+                var(--muted)
+            );
+        }
+
+        .typography-focus {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .serene-space {
+            margin: 8rem 0;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+    <!-- Minimal Hero -->
+    <section class="minimal-hero">
+        <h1 class="typography-focus font-serif">
+            <span class="text-[var(--primary)]">Energy</span>
+            <span class="block text-2xl mt-4 text-[var(--foreground)]">
+                Balanced Through Ancient Wisdom
+            </span>
+        </h1>
+    </section>
+
+    <!-- Serene Content Blocks -->
+    <div class="serene-space">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-2xl leading-relaxed text-[var(--foreground)]">
+                「 Space for mindful content presentation 」
+            </p>
+        </div>
+    </div>
+</body>
+</html>

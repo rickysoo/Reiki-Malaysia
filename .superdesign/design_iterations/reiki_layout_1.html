@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reiki Harmony Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="reiki_harmony.css">
+</head>
+<body class="bg-[var(--background)] font-sans">
+    <!-- Hero Section -->
+    <section class="relative h-screen overflow-hidden">
+        <video autoplay muted loop class="absolute inset-0 z-0 w-full h-full object-cover">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-waterfall-in-forest-2213.mp4" type="video/mp4">
+        </video>
+        
+        <div class="relative z-10 flex flex-col items-center justify-center h-full text-center px-4">
+            <div class="max-w-2xl bg-[var(--background)/0.9] backdrop-blur-sm p-8 rounded-2xl shadow-lg">
+                <h1 class="text-5xl font-serif font-bold mb-4 text-[var(--primary)]">Reiki Harmony</h1>
+                <p class="text-xl text-[var(--foreground)] mb-8">Balancing Energy, Restoring Peace</p>
+                <div class="animate-bounce">
+                    <i data-lucide="chevron-down" class="w-12 h-12 text-[var(--accent)]"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Grid -->
+    <section class="py-20 px-4 bg-[var(--muted)]">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+            <div class="bg-[var(--background)] p-6 rounded-xl transition-transform hover:scale-105">
+                <i data-lucide="leaf" class="w-12 h-12 text-[var(--primary)] mb-4"></i>
+                <h3 class="text-xl font-serif mb-2">Natural Healing</h3>
+                <p class="text-[var(--foreground)]">Harness nature's energy for holistic well-being</p>
+            </div>
+            <!-- Repeat similar cards -->
+        </div>
+    </section>
+
+    <!-- Practitioner Section -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12">
+            <div class="relative group">
+                <img src="https://placehold.co/600x400" alt="Practitioner" class="rounded-xl shadow-lg">
+                <div class="absolute inset-0 bg-[var(--energy-glow)] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            </div>
+            <div>
+                <h2 class="text-3xl font-serif mb-4">Certified Practitioners</h2>
+                <p class="text-[var(--foreground)] mb-6">...</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

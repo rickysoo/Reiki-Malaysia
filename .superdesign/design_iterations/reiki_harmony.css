@@ -1,0 +1,18 @@
+:root {
+  --background: oklch(0.98 0.02 260);
+  --foreground: oklch(0.15 0.05 260);
+  --primary: oklch(0.82 0.12 175);
+  --primary-foreground: oklch(0.98 0.02 260);
+  --secondary: oklch(0.92 0.08 135);
+  --muted: oklch(0.95 0.01 260);
+  --accent: oklch(0.76 0.15 200);
+  --border: oklch(0.85 0.05 260 / 0.3);
+  --input: oklch(0.95 0.01 260);
+  --ring: oklch(0.82 0.12 175 / 0.2);
+  --font-sans: 'Outfit', sans-serif;
+  --font-serif: 'Merriweather', serif;
+  --radius: 0.7rem;
+  --shadow-sm: 0 2px 8px oklch(0.15 0.05 260 / 0.1);
+  --spacing: 1.2rem;
+  --energy-glow: radial-gradient(ellipse at center, oklch(0.82 0.12 175 / 0.4) 0%, transparent 70%);
+}
