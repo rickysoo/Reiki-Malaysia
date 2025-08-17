@@ -31,22 +31,24 @@ const { title, description = "Reiki Malaysia by Master Matthieu Ng - Natural hea
     }
   }" 
   :class="darkMode ? 'dark' : ''" 
-  class="bg-slate-50 dark:bg-slate-900 font-sans transition-colors duration-300">
+  class="font-sans transition-colors duration-300" 
+  style="background: var(--background); color: var(--foreground);">
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full bg-white/95 dark:bg-slate-800/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700 z-50 transition-colors duration-300">
+    <nav class="fixed top-0 w-full backdrop-blur-sm z-50" 
+         style="background: rgba(255, 255, 255, 0.95); border-bottom: 2px solid #e5e7eb; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: all 0.2s ease;">
       <div class="max-w-6xl mx-auto px-4">
         <div class="flex justify-between items-center py-4">
           <div class="flex flex-col">
-            <h2 class="text-xl font-serif font-bold text-slate-800 dark:text-slate-100">Reiki Malaysia</h2>
-            <span class="text-sm text-slate-600 dark:text-slate-300">Master Matthieu Ng</span>
+            <h2 class="text-xl font-serif font-bold" style="color: var(--foreground);">Reiki Malaysia</h2>
+            <span class="text-sm" style="color: var(--muted-foreground);">Master Matthieu Ng</span>
           </div>
           
           <!-- Desktop Menu -->
           <ul class="hidden md:flex space-x-8 items-center">
-            <li><a href="#home" class="text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Home</a></li>
-            <li><a href="#about" class="text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">About Reiki</a></li>
-            <li><a href="#services" class="text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Services</a></li>
-            <li><a href="#training" class="text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Training</a></li>
+            <li><a href="#home" style="color: #6b7280; transition: all 0.2s ease; font-weight: 500;" onmouseover="this.style.color='#0d9488'; this.style.fontWeight='600'" onmouseout="this.style.color='#6b7280'; this.style.fontWeight='500'">Home</a></li>
+            <li><a href="#about" style="color: #6b7280; transition: all 0.2s ease; font-weight: 500;" onmouseover="this.style.color='#0d9488'; this.style.fontWeight='600'" onmouseout="this.style.color='#6b7280'; this.style.fontWeight='500'">About Reiki</a></li>
+            <li><a href="#services" style="color: #6b7280; transition: all 0.2s ease; font-weight: 500;" onmouseover="this.style.color='#0d9488'; this.style.fontWeight='600'" onmouseout="this.style.color='#6b7280'; this.style.fontWeight='500'">Services</a></li>
+            <li><a href="#training" style="color: #6b7280; transition: all 0.2s ease; font-weight: 500;" onmouseover="this.style.color='#0d9488'; this.style.fontWeight='600'" onmouseout="this.style.color='#6b7280'; this.style.fontWeight='500'">Training</a></li>
             <li>
               <button @click="toggleDarkMode()" class="p-2 text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors" title="Toggle dark mode">
                 <i x-show="!darkMode" data-lucide="moon" class="w-5 h-5"></i>
@@ -153,47 +155,130 @@ const { title, description = "Reiki Malaysia by Master Matthieu Ng - Natural hea
     </footer>
 
     <script>
-      // Initialize icons
-      lucide.createIcons();
+      // Wait for DOM and Lucide to be ready
+      document.addEventListener('DOMContentLoaded', function() {
+        // Initialize icons when page loads
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        } else {
+          // If lucide isn't loaded yet, wait a bit and try again
+          setTimeout(() => {
+            if (typeof lucide !== 'undefined') {
+              lucide.createIcons();
+            }
+          }, 100);
+        }
 
-      // Smooth scrolling for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            target.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
-            });
-          }
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate-fade-in');
+            }
+          });
+        }, {
+          threshold: 0.1
+        });
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+          observer.observe(section);
         });
       });
 
-      // Intersection Observer for fade-in animations
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fade-in');
-          }
-        });
-      }, {
-        threshold: 0.1
-      });
-
-      // Observe all sections
-      document.querySelectorAll('section').forEach(section => {
-        observer.observe(section);
+      // Also try to initialize icons when the window loads (backup)
+      window.addEventListener('load', function() {
+        if (typeof lucide !== 'undefined') {
+          lucide.createIcons();
+        }
       });
     </script>
 
     <style>
+      :root {
+        /* Base colors */
+        --background: oklch(0.98 0.003 90);
+        --foreground: oklch(0.2 0.001 90);
+        
+        /* Brand colors */
+        --primary: oklch(0.55 0.12 155);
+        --primary-foreground: oklch(0.98 0.003 90);
+        --secondary: oklch(0.96 0.03 155);
+        --secondary-foreground: oklch(0.2 0.001 90);
+        
+        /* Service card colors */
+        --service-1: oklch(0.55 0.12 155);
+        --service-2: oklch(0.55 0.15 250);
+        --service-3: oklch(0.60 0.15 80);
+        
+        /* UI Elements */
+        --card: oklch(1 0 0);
+        --card-foreground: oklch(0.2 0.001 90);
+        --popover: oklch(1 0 0);
+        --popover-foreground: oklch(0.2 0.001 90);
+        --muted: oklch(0.96 0.03 155);
+        --muted-foreground: oklch(0.4 0.001 90);
+        --accent: oklch(0.98 0.02 155);
+        --accent-foreground: oklch(0.2 0.001 90);
+        --destructive: oklch(0.7 0.15 30);
+        --destructive-foreground: oklch(1 0 0);
+        --border: oklch(0.85 0.02 155);
+        --input: oklch(0.85 0.02 155);
+        --ring: oklch(0.55 0.12 155);
+
+        /* Typography */
+        --font-sans: 'Outfit', system-ui, sans-serif;
+        --font-serif: 'Merriweather', Georgia, serif;
+        --font-mono: 'JetBrains Mono', monospace;
+        
+        /* Spacing */
+        --spacing: 0.5rem;
+        --container-width: 80rem;
+        --header-height: 4rem;
+        --sidebar-width: 280px;
+        
+        /* Border Radius */
+        --radius: 0.75rem;
+        --radius-sm: calc(var(--radius) - 0.25rem);
+        --radius-lg: calc(var(--radius) + 0.25rem);
+        
+        /* Shadows */
+        --shadow-sm: 0px 2px 4px rgba(0, 0, 0, 0.05), 0px 1px 2px rgba(0, 0, 0, 0.08);
+        --shadow: 0px 4px 8px rgba(0, 0, 0, 0.05), 0px 2px 4px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0px 8px 16px rgba(0, 0, 0, 0.05), 0px 4px 8px rgba(0, 0, 0, 0.08);
+        --shadow-xl: 0px 16px 24px rgba(0, 0, 0, 0.05), 0px 8px 16px rgba(0, 0, 0, 0.08);
+
+        /* Animation */
+        --transition-all: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-transform: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        /* Service Card Specific */
+        --card-padding: 2rem;
+        --card-gap: 2rem;
+        --icon-size: 3rem;
+        --price-size: 1.5rem;
+      }
+
       .font-sans {
-        font-family: 'Outfit', sans-serif;
+        font-family: var(--font-sans);
       }
       
       .font-serif {
-        font-family: 'Merriweather', serif;
+        font-family: var(--font-serif);
       }
 
       .animate-fade-in {
@@ -230,69 +315,75 @@ const { title, description = "Reiki Malaysia by Master Matthieu Ng - Natural hea
         border-color: #10b981;
       }
 
-      /* Enhanced buttons for accessibility */
+      /* Enhanced buttons for accessibility - Larger for elderly users */
       .btn-balanced {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 56px;
-        padding: 1rem 2rem;
-        font-size: 1.125rem;
-        font-weight: 600;
+        min-height: 72px;
+        padding: 1.5rem 3rem;
+        font-size: 1.375rem;
+        font-weight: 700;
         text-decoration: none;
-        border-radius: 0.75rem;
+        border-radius: 1rem;
         transition: all 0.3s ease;
         white-space: nowrap;
         line-height: 1.4;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        border: 3px solid transparent;
       }
 
       .btn-balanced:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        border-color: currentColor;
       }
 
       .btn-balanced svg {
         flex-shrink: 0;
-        width: 1.25rem;
-        height: 1.25rem;
+        width: 1.5rem;
+        height: 1.5rem;
       }
 
       .btn-balanced.text-sm {
-        font-size: 1rem;
-        min-height: 52px;
-        padding: 0.875rem 1.75rem;
-      }
-
-      .btn-balanced.large {
         font-size: 1.25rem;
-        min-height: 64px;
+        min-height: 68px;
         padding: 1.25rem 2.5rem;
       }
 
-      /* High contrast button variants */
+      .btn-balanced.large {
+        font-size: 1.5rem;
+        min-height: 80px;
+        padding: 1.75rem 3.5rem;
+      }
+
+      /* High contrast button variants - Enhanced for elderly users */
       .btn-primary-contrast {
         background: linear-gradient(135deg, #047857, #065f46);
         color: white;
-        border: 2px solid #047857;
+        border: 4px solid #047857;
+        box-shadow: 0 6px 12px rgba(4, 120, 87, 0.3);
       }
 
       .btn-primary-contrast:hover {
         background: linear-gradient(135deg, #065f46, #064e3b);
-        border-color: #065f46;
+        border-color: #34d399;
+        box-shadow: 0 8px 20px rgba(4, 120, 87, 0.4);
       }
 
       .btn-secondary-contrast {
-        background: #fbbf24;
+        background: #f59e0b;
         color: #1f2937;
-        border: 2px solid #f59e0b;
-        font-weight: 700;
+        border: 4px solid #d97706;
+        font-weight: 800;
+        box-shadow: 0 6px 12px rgba(245, 158, 11, 0.3);
       }
 
       .btn-secondary-contrast:hover {
-        background: #f59e0b;
-        border-color: #d97706;
+        background: #d97706;
+        border-color: #92400e;
         color: #111827;
+        box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
       }
 
       .testimonial-card {
@@ -323,85 +414,468 @@ const { title, description = "Reiki Malaysia by Master Matthieu Ng - Natural hea
         color: #34d399;
       }
 
-      /* Enhanced typography for accessibility */
+      /* Enhanced typography for accessibility - Larger for elderly users */
       .text-large {
-        font-size: 1.25rem;
+        font-size: 1.5rem;
         line-height: 1.6;
+        font-weight: 500;
       }
 
       .text-xl-accessible {
-        font-size: 1.5rem;
+        font-size: 1.875rem;
         line-height: 1.5;
         font-weight: 600;
       }
 
       .text-2xl-accessible {
-        font-size: 2rem;
+        font-size: 2.5rem;
         line-height: 1.4;
         font-weight: 600;
       }
 
       .text-3xl-accessible {
-        font-size: 2.5rem;
+        font-size: 3rem;
         line-height: 1.3;
         font-weight: 700;
       }
 
-      /* High contrast color variants */
+      .text-4xl-accessible {
+        font-size: 3.5rem;
+        line-height: 1.2;
+        font-weight: 800;
+      }
+
+      /* High contrast color variants - Enhanced for elderly users */
       .bg-contrast-primary {
         background: #1e40af;
         color: #ffffff;
+        border: 2px solid #3b82f6;
       }
 
       .bg-contrast-secondary {
         background: #dc2626;
         color: #ffffff;
+        border: 2px solid #ef4444;
       }
 
       .bg-contrast-accent {
         background: #7c3aed;
         color: #ffffff;
+        border: 2px solid #a855f7;
       }
 
       .bg-contrast-warning {
         background: #d97706;
         color: #ffffff;
+        border: 2px solid #f59e0b;
       }
 
       .text-contrast-high {
         color: #000000;
-        font-weight: 600;
+        font-weight: 700;
+        text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
       }
 
       .dark .text-contrast-high {
         color: #ffffff;
-        font-weight: 600;
+        font-weight: 700;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
       }
 
-      /* Enhanced service cards with better contrast */
+      /* Enhanced navigation for better visibility */
+      nav a {
+        font-size: 1.125rem !important;
+        font-weight: 600 !important;
+        padding: 0.75rem 1rem !important;
+        border-radius: 0.5rem !important;
+        transition: all 0.3s ease !important;
+      }
+
+      nav a:hover {
+        background: rgba(16, 185, 129, 0.1) !important;
+        transform: scale(1.05) !important;
+      }
+
+      /* Enhanced footer text */
+      footer {
+        font-size: 1.125rem !important;
+      }
+
+      footer h3, footer h4 {
+        font-size: 1.375rem !important;
+        font-weight: 700 !important;
+      }
+
+      /* Enhanced service cards with better contrast - Elderly friendly */
       .service-card-accessible {
-        background: #ffffff;
-        border: 3px solid #059669;
-        border-radius: 1rem;
-        padding: 2rem;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease;
+        background: var(--card);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: var(--card-padding);
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition-all);
+        position: relative;
+        overflow: hidden;
+        color: var(--card-foreground);
+      }
+
+      /* Color-specific background patterns for cards */
+      .service-card-accessible::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(45deg, rgba(16, 185, 129, 0.08), rgba(52, 211, 153, 0.12));
+        border-radius: 50%;
+        transform: translate(30px, -30px);
+        transition: all 0.4s ease;
+      }
+
+      .service-card-accessible:hover::after {
+        transform: translate(20px, -20px) scale(1.2);
+        background: linear-gradient(45deg, rgba(16, 185, 129, 0.12), rgba(52, 211, 153, 0.15));
+      }
+
+      .service-card-primary::after {
+        background: linear-gradient(45deg, rgba(37, 99, 235, 0.08), rgba(59, 130, 246, 0.12));
+      }
+
+      .service-card-primary:hover::after {
+        background: linear-gradient(45deg, rgba(37, 99, 235, 0.12), rgba(59, 130, 246, 0.15));
+      }
+
+      .service-card-secondary::after {
+        background: linear-gradient(45deg, rgba(217, 119, 6, 0.08), rgba(245, 158, 11, 0.12));
+      }
+
+      .service-card-secondary:hover::after {
+        background: linear-gradient(45deg, rgba(217, 119, 6, 0.12), rgba(245, 158, 11, 0.15));
+      }
+
+      .service-card-accent::after {
+        background: linear-gradient(45deg, rgba(124, 58, 237, 0.08), rgba(139, 92, 246, 0.12));
+      }
+
+      .service-card-accent:hover::after {
+        background: linear-gradient(45deg, rgba(124, 58, 237, 0.12), rgba(139, 92, 246, 0.15));
+      }
+
+      .service-card-accessible::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #059669, #10b981, #34d399);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+      }
+
+      .service-card-accessible:hover::before {
+        transform: scaleX(1);
       }
 
       .dark .service-card-accessible {
-        background: #1e293b;
+        background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
         border-color: #10b981;
+        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15), 0 4px 8px rgba(16, 185, 129, 0.08);
       }
 
       .service-card-accessible:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 8px 24px rgba(5, 150, 105, 0.2);
-        border-color: #047857;
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(4, 120, 87, 0.2), 0 8px 16px rgba(4, 120, 87, 0.12);
+        border-color: #34d399;
+        border-width: 5px;
       }
 
       .dark .service-card-accessible:hover {
-        border-color: #34d399;
-        box-shadow: 0 8px 24px rgba(52, 211, 153, 0.2);
+        border-color: #6ee7b7;
+        box-shadow: 0 20px 40px rgba(110, 231, 183, 0.2), 0 8px 16px rgba(110, 231, 183, 0.12);
+      }
+
+      /* Card variations with much more obvious visual differences */
+      .service-card-primary {
+        border: 3px solid #2563eb;
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15);
+      }
+
+      .service-card-primary:hover {
+        border-color: #1d4ed8;
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        box-shadow: 0 15px 35px rgba(37, 99, 235, 0.25);
+        transform: translateY(-8px) scale(1.02);
+      }
+
+      .service-card-secondary {
+        border: 3px solid #7c3aed;
+        background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.15);
+      }
+
+      .service-card-secondary:hover {
+        border-color: #6d28d9;
+        background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+        box-shadow: 0 15px 35px rgba(124, 58, 237, 0.25);
+        transform: translateY(-8px) scale(1.02);
+      }
+
+      .service-card-accent {
+        border: 3px solid #f59e0b;
+        background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
+      }
+
+      .service-card-accent:hover {
+        border-color: #d97706;
+        background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+        box-shadow: 0 15px 35px rgba(245, 158, 11, 0.25);
+        transform: translateY(-8px) scale(1.02);
+      }
+
+      /* Default card enhanced with teal theme */
+      .service-card-accessible {
+        border: 3px solid #0d9488;
+        background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        box-shadow: 0 8px 25px rgba(13, 148, 136, 0.15);
+      }
+
+      .service-card-accessible:hover {
+        border-color: #0f766e;
+        background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
+        box-shadow: 0 15px 35px rgba(13, 148, 136, 0.25);
+        transform: translateY(-8px) scale(1.02);
+      }
+
+      /* Enhanced buttons using harmony design system */
+      .btn-balanced {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 3.5rem;
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: var(--radius);
+        transition: var(--transition-all);
+        white-space: nowrap;
+        line-height: 1.4;
+        box-shadow: var(--shadow);
+        border: 2px solid transparent;
+        cursor: pointer;
+      }
+
+      .btn-primary-contrast {
+        background: var(--primary);
+        color: var(--primary-foreground);
+        border-color: var(--primary);
+      }
+
+      .btn-primary-contrast:hover {
+        background: color-mix(in oklch, var(--primary) 90%, black);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-secondary-contrast {
+        background: var(--secondary);
+        color: var(--secondary-foreground);
+        border-color: var(--border);
+      }
+
+      .btn-secondary-contrast:hover {
+        background: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* Icon styling using harmony design system */
+      .service-card-accessible i[data-lucide] {
+        width: var(--icon-size);
+        height: var(--icon-size);
+        transition: var(--transition-transform);
+        filter: drop-shadow(var(--shadow-sm));
+        color: var(--primary);
+      }
+
+      .service-card-accessible:hover i[data-lucide] {
+        transform: scale(1.1) rotate(5deg);
+        filter: drop-shadow(var(--shadow));
+      }
+
+      /* Service-specific icon colors - much more visible */
+      .service-card-primary i[data-lucide] {
+        color: #2563eb !important;
+      }
+
+      .service-card-secondary i[data-lucide] {
+        color: #7c3aed !important;
+      }
+
+      .service-card-accent i[data-lucide] {
+        color: #f59e0b !important;
+      }
+
+      .service-card-accessible i[data-lucide] {
+        color: #0d9488 !important;
+      }
+
+      @keyframes iconFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+
+      @keyframes iconPulse {
+        0%, 100% { transform: scale(1.15) rotate(8deg); }
+        50% { transform: scale(1.2) rotate(8deg); }
+      }
+
+      /* Staggered animation delays for cards */
+      .service-card-accessible:nth-child(1) { animation-delay: 0s; }
+      .service-card-accessible:nth-child(2) { animation-delay: 0.1s; }
+      .service-card-accessible:nth-child(3) { animation-delay: 0.2s; }
+      .service-card-accessible:nth-child(4) { animation-delay: 0.3s; }
+      .service-card-accessible:nth-child(5) { animation-delay: 0.4s; }
+      .service-card-accessible:nth-child(6) { animation-delay: 0.5s; }
+
+      /* Card content animations */
+      .service-card-accessible h3 {
+        transition: all 0.3s ease;
+      }
+
+      .service-card-accessible:hover h3 {
+        transform: translateY(-2px);
+      }
+
+      .service-card-accessible .btn-balanced {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card-accessible .btn-balanced::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+
+      .service-card-accessible .btn-balanced:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+
+      /* Enhanced pricing display using harmony design */
+      .price-highlight {
+        color: var(--primary);
+        font-size: var(--price-size);
+        font-weight: 700;
+        position: relative;
+      }
+
+      .price-highlight::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--primary);
+        border-radius: var(--radius-sm);
+        opacity: 0.3;
+      }
+
+      @keyframes priceShimmer {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.8; }
+      }
+
+      @keyframes underlineGlow {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.6; }
+      }
+
+      /* Card interaction feedback */
+      .service-card-accessible {
+        cursor: pointer;
+      }
+
+      .service-card-accessible:active {
+        transform: translateY(-8px) scale(0.98);
+      }
+
+      /* Enhanced color-specific styling */
+      .service-card-primary i[data-lucide] {
+        color: #3b82f6 !important;
+      }
+
+      .service-card-secondary i[data-lucide] {
+        color: #f59e0b !important;
+      }
+
+      .service-card-accent i[data-lucide] {
+        color: #8b5cf6 !important;
+      }
+
+      /* Content hierarchy improvements */
+      .service-card-accessible p {
+        font-size: 1.125rem !important;
+        line-height: 1.6 !important;
+        margin-bottom: 1.5rem !important;
+      }
+
+      .service-card-accessible ul li {
+        font-size: 1rem !important;
+        line-height: 1.5 !important;
+        padding: 0.5rem 0 !important;
+      }
+
+      /* Enhanced typography using harmony design system */
+      body {
+        font-family: var(--font-sans);
+        font-size: 1.125rem;
+        line-height: 1.7;
+        color: var(--foreground);
+        background: var(--background);
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-serif);
+        font-weight: 700;
+        color: var(--foreground);
+        line-height: 1.2;
+      }
+
+      /* Enhanced accessibility text sizes */
+      .text-large {
+        font-size: 1.25rem;
+        line-height: 1.6;
+        color: var(--muted-foreground);
+      }
+
+      .text-xl-accessible {
+        font-size: 1.5rem;
+        line-height: 1.4;
+        font-weight: 600;
+        color: var(--foreground);
+      }
+
+      .text-3xl-accessible {
+        font-size: 2.25rem;
+        line-height: 1.3;
+        font-weight: 700;
+        color: var(--foreground);
       }
     </style>
   </body>
